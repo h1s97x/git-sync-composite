@@ -24,8 +24,12 @@ inputs:
     required: false
     default: 'false'
   fetch_options:
-    description: 'Extra options passed to git fetch, e.g. --depth=1'
+    description: 'Extra options passed to git fetch (full history is required; do not use --depth)'
     required: false
+  lfs:
+    description: 'Git LFS handling: auto (detect from refs and .gitattributes), true (always), or false (disable)'
+    required: false
+    default: 'auto'
   git_user:
     description: 'Git committer name'
     required: false
@@ -46,6 +50,7 @@ runs:
         PLUGIN_FORCE: ${{ inputs.force }}
         PLUGIN_PUSH_TAGS: ${{ inputs.push_tags }}
         PLUGIN_FETCH_OPTIONS: ${{ inputs.fetch_options }}
+        PLUGIN_LFS: ${{ inputs.lfs }}
         PLUGIN_GIT_USER: ${{ inputs.git_user }}
         PLUGIN_GIT_EMAIL: ${{ inputs.git_email }}
       run: bash "${{ github.action_path }}/sync.sh"

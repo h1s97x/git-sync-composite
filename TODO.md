@@ -7,17 +7,17 @@
 - [ ] **Marketplace 上架**：在 GitHub 的 Release 编辑页勾选 "Publish to GitHub Marketplace"（Release API 不支持该选项）。等功能验证完成再发正式版。
 - [ ] **配置 GitHub Secret**：在仓库 Settings → Secrets 添加 `GIT_SYNC_TOKEN`（对目标仓库有写权限）。
 - [ ] **真机端到端验证**：`test.sh` 只覆盖本地路径 target（不注入凭据的分支），需跑一次真实 HTTPS workflow，逐项确认
-  - `http.https://<host>/.extraheader` 凭据注入生效，且凭据不会发送给 `origin`；
+  - 命令行 `git -c http.<完整目标仓库URL>.extraheader=...` 只作用于目标仓 push / lfs 命令，origin fetch 不携带；
   - `::add-mask::` 日志脱敏生效；
-  - runner 自带 `git-lfs` 可用，LFS 对象推送正常；
-  - `GIT_CONFIG_*` 环境变量注入在真实 runner 上生效，不污染全局配置。
+  - runner 自带 `git-lfs` 可用，LFS 对象按 fetch → push → branches 顺序同步，失败非零退出；
+  - `GIT_CONFIG_*` 仅注入非敏感配置，不污染全局配置。
 
 ## 工程化
 
-- [ ] 把 `test.sh` 接进 CI workflow（不依赖 Secret 即可运行），让每次 push 自动执行四个用例。
-- [ ] 引入 `shellcheck` 并清理告警。
+- [x] 把 `test.sh` 接进 CI workflow（不依赖 Secret 即可运行），push / PR 自动执行 `bash -n` 与全部用例。
+- [ ] 引入 `shellcheck` 并清理告警（CI 在 shellcheck 可用时运行，本地未安装）。
 - [ ] 补 Windows runner / bash 兼容性验证，或明确只支持 Linux runner（文档已写明）。
-- [ ] 补一次 `action.yml` 的完整 YAML 解析验证（本地环境没有 YAML 解析器，此前只做过文本结构检查）。
+- [x] 补一次 `action.yml` / CI workflow 的 YAML 解析验证。
 
 ## 版本演进
 
