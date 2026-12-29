@@ -14,10 +14,10 @@
 
 ## 工程化
 
-- [x] 把 `test.sh` 接进 CI workflow（不依赖 Secret 即可运行），push / PR 自动执行 `bash -n` 与全部用例。
-- [ ] 引入 `shellcheck` 并清理告警（CI 在 shellcheck 可用时运行，本地未安装）。
+- [x] 把 `test.sh` 接进 CNB 检查流水线 `.cnb.yml`（不依赖 Secret 即可运行），push / PR 自动执行 `bash -n` 与全部用例；GitHub Actions 校验 workflow 已移除。
+- [ ] 引入 `shellcheck` 并清理告警（CNB 流水线尚未安装该工具，本地未安装）。
 - [ ] 补 Windows runner / bash 兼容性验证，或明确只支持 Linux runner（文档已写明）。
-- [x] 补一次 `action.yml` / CI workflow 的 YAML 解析验证。
+- [x] 补一次 `action.yml` / `.cnb.yml` 的 YAML 解析验证。
 
 ## 版本演进
 
